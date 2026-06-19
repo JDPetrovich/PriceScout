@@ -1,0 +1,33 @@
+{
+  "name": "pricescout",
+  "version": "1.0.0",
+  "description": "PriceScout Desktop",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@10.28.1",
+  "main": "electron/dist/main.js",
+  "scripts": {
+    "dev:front": "pnpm --dir frontend dev",
+    "dev:back": "pnpm --dir backend dev",
+    "dev:elec": "wait-on http://localhost:5173 && electron electron/dist/main.js",
+    "dev": "concurrently \"pnpm dev:front\" \"pnpm dev:elec\"",
+    "build:elec": "tsc -p electron/tsconfig.json",
+    "build:front": "pnpm --dir frontend build",
+    "build": "pnpm build:elec && pnpm build:front",
+    "start": "electron electron/dist/main.js",
+    "dist": "npx electron-builder --win"
+  },
+  "dependencies": {
+    "axios": "^1.18.0",
+    "electron-store": "^11.0.2"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "@types/node": "^24.13.2",
+    "concurrently": "^10.0.3",
+    "electron": "^42.4.1",
+    "tsx": "^4.22.4",
+    "typescript": "~6.0.3",
+    "wait-on": "^9.0.10"
+  }
+}
